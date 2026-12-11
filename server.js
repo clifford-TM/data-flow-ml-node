@@ -8,7 +8,7 @@ const app = express();
 require("dotenv").config();
 
 // conexao com banco de dados
-const db = mysql.createConnection({
+const db = mysql.createPool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
@@ -19,14 +19,6 @@ const db = mysql.createConnection({
         port: process.env.DB_PORT,
         ssl: { rejectUnauthorized: true },
       }),
-});
-
-db.connect((err) => {
-  if (err) {
-    console.error("Erro ao conectar ao banco de dados: ", err.stack);
-    return;
-  }
-  console.log("Conectado ao banco de dados.");
 });
 
 // Configurar para aceitar JSON (se ainda não tiver)
